@@ -45,7 +45,7 @@ const DynamicText = (props: PropTypes) => {
         </HighlightWrapper>
         will be incurred, based on
         <HighlightWrapper>
-          {formatNumber(carbon_periods[1]?.carbon.absolute.total as number)} tCO2e/yr GHG
+          {formatNumber(carbon_periods[0]?.carbon.absolute.total as number)} tCO2e/yr GHG
         </HighlightWrapper>
         emissions generated,
         <HighlightWrapper>
@@ -58,7 +58,7 @@ const DynamicText = (props: PropTypes) => {
         <HighlightWrapper>
           {formatCurrency(carbon_periods[1]?.fine.absolute)} dollars
         </HighlightWrapper>
-        dollars will be incurred, based on
+        will be incurred, based on
         <HighlightWrapper>
           {formatNumber(carbon_periods[1]?.carbon.absolute.total as number)} tCO2e GHG
         </HighlightWrapper>

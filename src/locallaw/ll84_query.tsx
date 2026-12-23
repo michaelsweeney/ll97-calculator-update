@@ -139,10 +139,13 @@ const handleLL84QueryResponse = async (
 
   let all_columns_string = column_name_map.map(d => d[1])
 
+  // the query language escapes ' as '', and characters like & would otherwise end the URL parameter
+  let search_text = encodeURIComponent(val.toUpperCase().replace(/'/g, "''"))
+
   let column_query_string = query_columns
     .map(
       (c, i) =>
-        `UPPER(${c}) LIKE '%25${val.toUpperCase()}%25' ${
+        `UPPER(${c}) LIKE '%25${search_text}%25' ${
           i + 1 === query_columns.length ? '' : 'OR '
         }`
     )

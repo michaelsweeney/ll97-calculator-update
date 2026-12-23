@@ -40,3 +40,14 @@ it.each(['Community Center and Social Meeting Hall', 'Social/Meeting Hall'])(
     })
   }
 )
+
+it('escapes apostrophes and URL characters in the search text', async () => {
+  const fetchMock = vi.fn(async (_url: string) => new Response('[]'))
+  vi.stubGlobal('fetch', fetchMock)
+
+  await handleLL84QueryResponse("Macy's & Co #2", 'll84_2026_cal_2025', vi.fn(), vi.fn())
+
+  const query = new URL(fetchMock.mock.calls[0][0].trim()).searchParams.get('$query')
+  expect(query).toContain("LIKE '%MACY''S & CO #2%'")
+  expect(query).toContain("report_year = '2025'")
+})
