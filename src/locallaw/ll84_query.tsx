@@ -145,9 +145,7 @@ const handleLL84QueryResponse = async (
   let column_query_string = query_columns
     .map(
       (c, i) =>
-        `UPPER(${c}) LIKE '%25${search_text}%25' ${
-          i + 1 === query_columns.length ? '' : 'OR '
-        }`
+        `UPPER(${c}) LIKE '%25${search_text}%25' ${i + 1 === query_columns.length ? '' : 'OR '}`
     )
     .join('')
 
