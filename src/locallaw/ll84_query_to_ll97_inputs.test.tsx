@@ -9,9 +9,9 @@ const load = (grid_kbtu: string, solar_kbtu: string) =>
     electricity_onsite_generated_kbtu: solar_kbtu,
   } as LL84QueryPropertyTypes)
 
-const electricityCounted = (inputs: ReturnType<typeof load>) => {
+const calculate = (inputs: ReturnType<typeof load>) => {
   const fuel = { consumption: 0, rate: 1 }
-  const outputs = LL97OutputsFromBuildingInputs({
+  return LL97OutputsFromBuildingInputs({
     building_types: [{ building_id: 0, building_type: 'Office', building_area: 50000 }],
     utilities: {
       elec: { consumption: inputs.elec_kwh, rate: 1 },
@@ -23,8 +23,10 @@ const electricityCounted = (inputs: ReturnType<typeof load>) => {
     electric_onsite_generation: { photovoltaic: { consumption: inputs.elec_onsite_gen_kwh } },
     is_default_rates: false,
   } as unknown as BuildingInputTypes)
-  return outputs.annual_result_array[0].native_energy.absolute.elec
 }
+
+const electricityCounted = (inputs: ReturnType<typeof load>) =>
+  calculate(inputs).annual_result_array[0].native_energy.absolute.elec
 
 // Property 1296056, calendar year 2025: the city reports 589,650 kWh from the grid,
 // 257,367 kWh of solar used on site and 847,017 kWh in total.
@@ -41,4 +43,17 @@ it('leaves a building without solar unchanged', () => {
 
   expect(inputs.elec_kwh).toBe(1000000)
   expect(electricityCounted(inputs)).toBe(1000000)
+})
+
+it('shows results for a building that runs entirely on solar', () => {
+  const inputs = load('0', '51180')
+
+  expect(electricityCounted(inputs)).toBe(0)
+  expect(calculate(inputs).is_input_info_missing).toBe(false)
+})
+
+it('treats a solar building with no grid figure as missing data, not zero use', () => {
+  const inputs = load('Not Available', '1089844')
+
+  expect(calculate(inputs).is_input_info_missing).toBe(true)
 })

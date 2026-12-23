@@ -197,7 +197,11 @@ const LL97OutputsFromBuildingInputs = (ll97_in: BuildingInputTypes) => {
 
   let is_greater_than_25k_sf: boolean = total_area > 25e3 ? true : false
 
-  let is_input_info_missing = total_area === 0 || total_cost === 0 || total_kbtu === 0
+  // solar can cover all electricity, so a zero net is then a real result
+  let is_all_solar = +utilities.elec.consumption > 0 && elec_native === 0
+
+  let is_input_info_missing =
+    total_area === 0 || (!is_all_solar && (total_cost === 0 || total_kbtu === 0))
 
   let ll97_output_obj: BuildingOutputSliceTypes = {
     is_greater_than_25k_sf: is_greater_than_25k_sf,
