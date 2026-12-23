@@ -571,7 +571,7 @@ export const ll84_year_lookups: LL84QueryObjTypes[] = [
       ['district_steam_consumption_kbtu', 'district_steam_use_kbtu'],
       ['natural_gas_consumption_kbtu', 'natural_gas_use_kbtu'],
       ['electricity_consumption_kbtu', 'electricity_use_grid_purchase'],
-      ['electricity_onsite_generated_kbtu', 'electricity_use_generated'],
+      ['electricity_onsite_generated_kbtu', 'electricity_use_generated_1'],
     ],
     query_columns: [
       'property_name',
@@ -604,7 +604,7 @@ export const ll84_year_lookups: LL84QueryObjTypes[] = [
       ['district_steam_consumption_kbtu', 'district_steam_use_kbtu'],
       ['natural_gas_consumption_kbtu', 'natural_gas_use_kbtu'],
       ['electricity_consumption_kbtu', 'electricity_use_grid_purchase'],
-      ['electricity_onsite_generated_kbtu', 'electricity_use_generated'],
+      ['electricity_onsite_generated_kbtu', 'electricity_use_generated_1'],
     ],
     query_columns: [
       'property_name',
@@ -637,7 +637,7 @@ export const ll84_year_lookups: LL84QueryObjTypes[] = [
       ['district_steam_consumption_kbtu', 'district_steam_use_kbtu'],
       ['natural_gas_consumption_kbtu', 'natural_gas_use_kbtu'],
       ['electricity_consumption_kbtu', 'electricity_use_grid_purchase'],
-      ['electricity_onsite_generated_kbtu', 'electricity_use_generated'],
+      ['electricity_onsite_generated_kbtu', 'electricity_use_generated_1'],
     ],
     query_columns: [
       'property_name',
@@ -670,7 +670,7 @@ export const ll84_year_lookups: LL84QueryObjTypes[] = [
       ['district_steam_consumption_kbtu', 'district_steam_use_kbtu'],
       ['natural_gas_consumption_kbtu', 'natural_gas_use_kbtu'],
       ['electricity_consumption_kbtu', 'electricity_use_grid_purchase'],
-      ['electricity_onsite_generated_kbtu', 'electricity_use_generated'],
+      ['electricity_onsite_generated_kbtu', 'electricity_use_generated_1'],
     ],
     query_columns: [
       'property_name',
@@ -702,7 +702,7 @@ export const ll84_year_lookups: LL84QueryObjTypes[] = [
       ['district_steam_consumption_kbtu', 'district_steam_use_kbtu'],
       ['natural_gas_consumption_kbtu', 'natural_gas_use_kbtu'],
       ['electricity_consumption_kbtu', 'electricity_use_grid_purchase'],
-      ['electricity_onsite_generated_kbtu', 'electricity_use_generated'],
+      ['electricity_onsite_generated_kbtu', 'electricity_use_generated_1'],
     ],
     query_columns: [
       'property_name',

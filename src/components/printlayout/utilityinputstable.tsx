@@ -38,7 +38,7 @@ const UtilityInputsTable = (props: PropTypes) => {
       fuel_consumption: electric_onsite_generation.photovoltaic.consumption,
       utility_rate: utilities.elec.rate,
       cost_per_year:
-        electric_onsite_generation.photovoltaic.consumption *
+        -electric_onsite_generation.photovoltaic.consumption *
         utilities.elec.rate,
     });
   }

@@ -183,7 +183,7 @@ const BuildingSummaryDialogue = () => {
               {formatIfAvailable(ll84_selected_property.natural_gas_consumption_kbtu)}
             </div>
             <div>
-              Electricity Consumption (kBtu):{' '}
+              Electricity Purchased from Grid (kBtu):{' '}
               {formatIfAvailable(ll84_selected_property.electricity_consumption_kbtu)}
             </div>
             <div>

@@ -29,8 +29,9 @@ const LL84SelectionToLL97Inputs = (ll84obj: LL84QueryPropertyTypes) => {
     let ll84_bldg_type_three_area = ll84obj['3rd_property_use_sf']
 
     // convert to building input // ll97-focused inputs
-    let elec_kwh = roundNum(+ll84_elec_kbtu / 3.412)
     let elec_onsite_gen_kwh = roundNum(+ll84_elec_onsite_gen_kbtu / 3.412)
+    // LL84 reports grid purchases only, but the calculator takes total use and subtracts solar
+    let elec_kwh = roundNum(+ll84_elec_kbtu / 3.412) + elec_onsite_gen_kwh
     let steam_mlbs = roundNum(+ll84_steam_kbtu / 1194)
     let gas_therms = roundNum(+ll84_gas_kbtu / 100)
     let fuel_two_gal = roundNum(+ll84_fuel_two_kbtu / 138)
