@@ -1,5 +1,5 @@
 import { afterEach, expect, it, vi } from 'vitest'
-import type { LL84YearTypes } from 'types'
+import type { LL84QueryPropertyTypes, LL84YearTypes } from 'types'
 import { handleLL84QueryResponse } from './ll84_query'
 
 afterEach(() => vi.unstubAllGlobals())
@@ -18,3 +18,25 @@ it.each([
 
   expect(fetchMock.mock.calls[0][0]).toContain(`report_year = '${report_year}'`)
 })
+
+it.each(['Community Center and Social Meeting Hall', 'Social/Meeting Hall'])(
+  'loads "%s" as Social/Meeting Hall without a warning',
+  async ll84_type => {
+    const row = {
+      largest_property_use_type: ll84_type,
+      _2nd_largest_property_use: ll84_type,
+      _3rd_largest_property_use: ll84_type,
+    }
+    vi.stubGlobal('fetch', async () => new Response(JSON.stringify([row])))
+    let results: LL84QueryPropertyTypes[] = []
+
+    await handleLL84QueryResponse('x', 'll84_2026_cal_2025', r => (results = r), vi.fn())
+
+    expect(results[0]).toMatchObject({
+      '1st_property_use_type': 'Social/Meeting Hall',
+      '2nd_property_use_type': 'Social/Meeting Hall',
+      '3rd_property_use_type': 'Social/Meeting Hall',
+      is_type_lookup_error: false,
+    })
+  }
+)

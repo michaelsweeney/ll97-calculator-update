@@ -8,6 +8,11 @@ import type {
 } from 'types'
 import { building_type_co2_coefficients, ll84_year_lookups } from './lookups'
 
+// Types that LL84 data has renamed, mapped to the name the LL97 limits still use
+const renamed_building_types: StringObjectType = {
+  'Community Center and Social Meeting Hall': 'Social/Meeting Hall',
+}
+
 const sanitizeLL84QueryResultsObject = (
   pobj: StringObjectType,
   colnamemap: ColumnNameMapType,
@@ -52,6 +57,10 @@ const sanitizeLL84QueryResultsObject = (
 
   sanitized_obj.type_lookup_error_building_types = []
   sanitized_obj.type_lookup_error_building_ids = []
+
+  ;['1st_property_use_type', '2nd_property_use_type', '3rd_property_use_type'].forEach(key => {
+    sanitized_obj[key] = renamed_building_types[sanitized_obj[key]] ?? sanitized_obj[key]
+  })
 
   // catch any types that are 'Other' and flag them
 
