@@ -55,6 +55,7 @@ export type CarbonCoefficientTypes =
   | "something_else";
 
 export type LL84YearTypes =
+  | "ll84_2026_cal_2025"
   | "ll84_2025_cal_2024"
   | "ll84_2024_cal_2023"
   | "ll84_2023_cal_2022"

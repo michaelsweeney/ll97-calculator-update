@@ -5,7 +5,7 @@ import type { LL84QueryPropertyTypes, LL84QuerySliceTypes, LL84YearTypes } from 
 
 const initialState: LL84QuerySliceTypes = {
   ll84_query_input: '',
-  ll84_year_selection: 'll84_2025_cal_2024',
+  ll84_year_selection: 'll84_2026_cal_2025',
   ll84_query_results: [] as LL84QueryPropertyTypes[],
   ll84_selected_property: {} as LL84QueryPropertyTypes,
   is_ll84_loaded: false,

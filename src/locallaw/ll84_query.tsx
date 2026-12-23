@@ -149,6 +149,9 @@ const handleLL84QueryResponse = async (
   if (ll84_year_obj.key == 'll84_2025_cal_2024') {
     report_filter = "AND report_year = '2024'"
   }
+  if (ll84_year_obj.key == 'll84_2026_cal_2025') {
+    report_filter = "AND report_year = '2025'"
+  }
 
   let query = `
     ${endpoint}?$query=SELECT ${all_columns_string} WHERE (${column_query_string}) ${report_filter}LIMIT 8
